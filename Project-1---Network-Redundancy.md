@@ -1,13 +1,54 @@
 # Setup:
-## Vyos1
+
+## Vyos1 + Vyos2
+### Configure Interfaces
 * Before launch, make sure all 3 network adapters are correct (WAN, LAN, OPT).
 * Login using default Vyos user with given password
 * `configure`
 * `del interfaces ethernet eth0 address dhcp`
-* `set interfaces ethernet eth0 address 10.0.17.13/24`
-* `set interfaces ethernet eth0 description 'wan'`
-* `set interfaces ethernet eth1 address 10.0.5.2/24`
+* `set interfaces ethernet eth0 address 10.0.17.13/24` (Vyos2 = 10.0.17.53/24)
+* `set interfaces ethernet eth0 description 'wan'` 
+* `set interfaces ethernet eth1 address 10.0.5.2/24` (Vyos2 = 10.0.5.3/24)
 * `set interfaces ethernet eth1 description 'lan'`
-* `set protocols static route 0.0.0.0/0 next-hop 10.0.17.13`
+* `set interfaces ethernet eth2 address 10.0.6.2/24` (Vyos2 = 10.0.6.3/24)
+* `set interfaces ethernet eth2 description 'opt'`
+* `set protocols static route 0.0.0.0/0 next-hop 10.0.17.13` (Vyos2 = 10.0.17.53)
+* `commit`
+* `save`
+
+### DNS Forwarding
+* `set service dns forwarding system`
+* `set service dns forwarding listen-address 10.0.5.2` (Vyos2 = 10.0.5.3)
+* `set service dns forwarding allow-from 10.0.5.0/24`
+* `set service dns forwarding listen-address 10.0.6.2` (Vyos2 = 10.0.6.3)
+* `set service dns forwarding allow-from 10.0.6.0/24`
+* `commit`
+* `save`
+
+### NAT Config
+* `set nat source rule 10 outbound-interface eth0`
+* `set nat source rule 10 source address 10.0.5.0/24`
+* `set nat source rule 10 translation address masquerade`
+* `set nat source rule 10 description "LAN to WAN"
+
+* `set nat source rule 20 outbound-interface eth0`
+* `set nat source rule 20 source address 10.0.6.0/24`
+* `set nat source rule 20 translation address masquerade`
+* `set nat source rule 20 description "OPT to WAN"
+* `commit`
+* `save`
+
+### Port Forward
+* `set nat destination rule 30 description "HTTP to WEB"`
+* `set nat destination rule 30 translation address 10.0.5.100`
+* `set nat destination rule 30 inbound-interface eth0`
+* `set nat destination rule 30 destination port 80`
+* `set nat destination rule 30 protocol tcp`
+
+* `set nat destination rule 40 description "SSH to WEB"`
+* `set nat destination rule 40 translation address 10.0.5.100`
+* `set nat destination rule 40 inbound-interface eth0`
+* `set nat destination rule 40 destination port 22`
+* `set nat destination rule 40 protocol tcp`
 * `commit`
 * `save`
