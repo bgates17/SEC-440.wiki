@@ -29,12 +29,12 @@
 * `set nat source rule 10 outbound-interface eth0`
 * `set nat source rule 10 source address 10.0.5.0/24`
 * `set nat source rule 10 translation address masquerade`
-* `set nat source rule 10 description "LAN to WAN"
+* `set nat source rule 10 description "LAN to WAN"`
 
 * `set nat source rule 20 outbound-interface eth0`
 * `set nat source rule 20 source address 10.0.6.0/24`
 * `set nat source rule 20 translation address masquerade`
-* `set nat source rule 20 description "OPT to WAN"
+* `set nat source rule 20 description "OPT to WAN"`
 * `commit`
 * `save`
 
