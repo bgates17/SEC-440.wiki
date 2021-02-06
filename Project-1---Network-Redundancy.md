@@ -57,7 +57,18 @@
 ### Configure Network
 * Make sure network is set to WAN before starting
 * Login using champuser and given password
-* Go to wired connect 1 and configure it
+* `sudo hostnamectl set-hostname xubuntu-wan`
+* Go to wired connect 1 and configure it manually
 * `IP = 10.0.17.33/24`
 * `Gateway = 10.0.17.13`
 * `DNS = 10.0.17.13`
+
+## xUbuntu-lan
+### Configure Network
+* Make sure network is set to LAN before starting
+* Login using champuser and given password
+* `sudo hostnamectl set-hostname xubuntu-lan`
+* Go to wired connection 1 and configure it manually
+* `IP = 10.0.5.6/24`
+* `Gateway = 10.0.5.1`
+* `DNS = 10.0.5.1, 10.0.5.2, 10.0.5.3`
