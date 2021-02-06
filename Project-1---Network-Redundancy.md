@@ -52,3 +52,12 @@
 * `set nat destination rule 40 protocol tcp`
 * `commit`
 * `save`
+
+## xUbuntu-wan 
+### Configure Network
+* Make sure network is set to WAN before starting
+* Login using champuser and given password
+* Go to wired connect 1 and configure it
+* `IP = 10.0.17.33/24`
+* `Gateway = 10.0.17.13`
+* `DNS = 10.0.17.13`
