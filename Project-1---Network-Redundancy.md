@@ -95,6 +95,7 @@
 * `DNS = 10.0.5.1, 10.0.5.2, 10.0.5.3`
 
 ## Web01
+* [Files](https://github.com/bgates17/SEC-440/tree/master/web01)
 ### Configure Network
 * Make sure web01 is on LAN before starting
 * Login using root and given password
