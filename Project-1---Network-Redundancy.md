@@ -98,6 +98,7 @@
 ### Configure Network
 * Make sure web01 is on LAN before starting
 * Login using root and given password
+* Create a named sudo user for later
 * `nmtui`
 * `Hostname = web01`
 * `IP = 10.0.5.100/24`
