@@ -121,7 +121,19 @@
 * `nano /var/www/html/index.html`
 * Write a message for the web page
 
+### Multi-Factor Authentication
+* `sudo yum install https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm`
+* `sudo yum install google-authenticator`
+* `google-authenticator`
+* `y,y,y,n,y`
+* `sudo nano /etc/pam.d/sshd`
+* Add "auth required pam_google_authenticator.so nullok" under -session
+* `sudo nano /etc/ssh/sshd_config`
+* Change "ChallengeResponseAuthentication" to yes
+* `sudo systemctl restart sshd.service`
+
 ## Sources:
 * https://docs.vyos.io/en/latest/configuration/highavailability/
 * https://technologyrss.com/port-forward-using-vyos-router/
 * https://phoenixnap.com/kb/how-to-enable-ssh-centos-7
+* https://www.digitalocean.com/community/tutorials/how-to-set-up-multi-factor-authentication-for-ssh-on-centos-7
