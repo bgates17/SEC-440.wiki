@@ -81,8 +81,8 @@
 * `sudo hostnamectl set-hostname xubuntu-wan`
 * Go to wired connect 1 and configure it manually
 * `IP = 10.0.17.33/24`
-* `Gateway = 10.0.17.13`
-* `DNS = 10.0.17.13`
+* `Gateway = 10.0.17.2`
+* `DNS = 10.0.17.2`
 
 ## xUbuntu-lan
 ### Configure Network
