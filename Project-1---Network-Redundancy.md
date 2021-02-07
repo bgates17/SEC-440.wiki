@@ -53,6 +53,27 @@
 * `commit`
 * `save`
 
+### VRRP WAN
+* `set high-availability vrrp group wangroup3 vrid 153`
+* `set high-availability vrrp group wangroup3 interface eth0`
+* `set high-availability vrrp group wangroup3 virtual-address 10.0.17.73/24`
+* `commit`
+* `save`
+
+### VRRP LAN
+* `set high-availability vrrp group langroup3 vrid 100`
+* `set high-availability vrrp group langroup3 interface eth1`
+* `set high-availability vrrp group langroup3 virtual-address 10.0.5.1/24`
+* `commit`
+* `save`
+
+### VRRP OPT
+* `set high-availability vrrp group optgroup3 vrid 200`
+* `set high-availability vrrp group optgroup3 interface eth2`
+* `set high-availability vrrp group optgroup3 virtual-address 10.0.6.1/24`
+* `commit`
+* `save`
+
 ## xUbuntu-wan 
 ### Configure Network
 * Make sure network is set to WAN before starting
@@ -72,3 +93,18 @@
 * `IP = 10.0.5.6/24`
 * `Gateway = 10.0.5.1`
 * `DNS = 10.0.5.1, 10.0.5.2, 10.0.5.3`
+
+## Web01
+### Configure Network
+* Make sure web01 is on LAN before starting
+* Login using root and given password
+* `nmtui`
+* `Hostname = web01`
+* `IP = 10.0.5.100/24`
+* `Gateway = 10.0.5.1`
+* `DNS = 10.0.5.1, 10.0.5.2, 10.0.5.3`
+* `systemctl restart network`
+
+## Sources:
+* https://docs.vyos.io/en/latest/configuration/highavailability/
+* https://technologyrss.com/port-forward-using-vyos-router/
