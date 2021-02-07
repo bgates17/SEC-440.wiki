@@ -114,7 +114,7 @@
 * `systemctl enable sshd`
 * `firewall-cmd --add-port=80/tcp --permanent`
 * `firewall-cmd --add-port=22/tcp --permanent`
-* `firewall-cmd --reload
+* `firewall-cmd --reload`
 * `nano /etc/ssh/sshd_config`
 * Change PermitRootLogin to no
 * `nano /var/www/html/index.html`
