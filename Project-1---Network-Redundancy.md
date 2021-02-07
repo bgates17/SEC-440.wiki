@@ -12,7 +12,7 @@
 * `set interfaces ethernet eth1 description 'lan'`
 * `set interfaces ethernet eth2 address 10.0.6.2/24` (Vyos2 = 10.0.6.3/24)
 * `set interfaces ethernet eth2 description 'opt'`
-* `set protocols static route 0.0.0.0/0 next-hop 10.0.17.13` (Vyos2 = 10.0.17.53)
+* `set protocols static route 0.0.0.0/0 next-hop 10.0.17.2`
 * `commit`
 * `save`
 
@@ -105,6 +105,22 @@
 * `DNS = 10.0.5.1, 10.0.5.2, 10.0.5.3`
 * `systemctl restart network`
 
+### Enable SSH and HTTP
+* `sudo yum -y install openssh-server openssh-clients`
+* `yum install httpd`
+* `systemctl start httpd`
+* `systemctl enable httpd`
+* `systemctl start sshd`
+* `systemctl enable sshd`
+* `firewall-cmd --add-port=80/tcp --permanent`
+* `firewall-cmd --add-port=22/tcp --permanent`
+* `firewall-cmd --reload
+* `nano /etc/ssh/sshd_config`
+* Change PermitRootLogin to no
+* `nano /var/www/html/index.html`
+* Write a message for the web page
+
 ## Sources:
 * https://docs.vyos.io/en/latest/configuration/highavailability/
 * https://technologyrss.com/port-forward-using-vyos-router/
+* https://phoenixnap.com/kb/how-to-enable-ssh-centos-7
