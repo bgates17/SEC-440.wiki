@@ -39,3 +39,25 @@
 > * `nameservers:`
 >> * `addresses: [10.0.6.1, 10.0.6.2, 10.0.6.3]`
 * Now just do a `sudo netplan apply`
+
+### Setting up HAProxy
+* `sudo add-apt-repository ppa:vbernat/haproxy-1.7`
+* `sudo apt update`
+* `sudo apt install -y haproxy`
+
+* Edit the configuration file for HAProxy `sudo nano /etc/haproxy/haproxy.cfg`
+* At the bottom of the file add the following
+
+* `frontend http_front`
+> * `bind *:80`
+> * `stats uri /haproxy?stats`
+> * `default_backend http_back`
+
+* `backend http_back`
+> * `balance roundrobin`
+> * `server web01 10.0.5.100:80 check`
+> * `server web02 10.0.5.101:80 check`
+
+
+## Sources:
+* https://upcloud.com/community/tutorials/haproxy-load-balancer-ubuntu/
