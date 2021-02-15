@@ -38,3 +38,4 @@
 > * `gateway4: 10.0.6.10`
 > * `nameservers:`
 >> * `addresses: [10.0.6.10]`
+* Now just do a `netplan apply`
