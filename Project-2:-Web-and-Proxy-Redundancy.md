@@ -1,8 +1,6 @@
 # Setup:
-## Web01
 
 ## Web02
-
 ### Initial Configuration
 * Make sure web02 is on LAN
 * Make a named sudo user
@@ -27,3 +25,12 @@
 * Change PermitRootLogin to no
 * `nano /var/www/html/index.html`
 * Write a message for the web02 page
+
+## ha1 + ha2 (Proxies)
+### Initial Configuration
+* Set to OPT network before starting up the machines.
+* Make a named sudo user
+* Change hostname
+* `nano /etc/netplan/00-installer-config.yaml`
+* `ens160:`
+* `  dhcp4: false`
