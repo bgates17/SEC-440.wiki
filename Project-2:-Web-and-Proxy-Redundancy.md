@@ -67,7 +67,7 @@
 * `}`
 * `vrrp_instance ha1 {` (ha2 for ha2)
 > * `state MASTER`
-> * `interface eth0`
+> * `interface ens160`
 > * `virtual_router_id 101`
 > * `priority 101` (100 for ha2)
 > * `advert_int 1`
@@ -76,7 +76,7 @@
 >> * `auth_pass 1111`
 > * `}`
 > * `virtual_ipaddress {`
->> * `10.0.6.10`
+>> * `10.0.6.10/24`
 > * `}`
 * `}`
 * Now that the file is configured we can start the service
