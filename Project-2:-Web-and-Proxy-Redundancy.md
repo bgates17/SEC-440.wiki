@@ -46,7 +46,6 @@
 * `sudo apt install -y haproxy`
 
 * Edit the configuration file for HAProxy `sudo nano /etc/haproxy/haproxy.cfg`
-* At the bottom of the file add the following
 
 * `frontend http_front`
 > * `bind *:80`
