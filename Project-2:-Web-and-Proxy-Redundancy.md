@@ -26,4 +26,4 @@
 * `nano /etc/ssh/sshd_config`
 * Change PermitRootLogin to no
 * `nano /var/www/html/index.html`
-* Write a message for the web page
+* Write a message for the web02 page
