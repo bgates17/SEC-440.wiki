@@ -48,7 +48,7 @@
 * Edit the configuration file for HAProxy `sudo nano /etc/haproxy/haproxy.cfg`
 
 * `frontend http_front`
-> * `bind *:80`
+> * `bind 10.0.6.10:80`
 > * `stats uri /haproxy?stats`
 > * `default_backend http_back`
 
@@ -82,6 +82,11 @@
 * Now that the file is configured we can start the service
 * `sudo service keepalived start`
 * `sudo service keepalived status`
+
+## Changes to Vyos + Vyos2
+### Routing to Proxy instead of Web
+* `set nat destination rule 30 translation address 10.0.6.10`
+* `set nat destination rule 30 description "HTTP to Proxy"`
 
 ## Sources:
 * https://upcloud.com/community/tutorials/haproxy-load-balancer-ubuntu/
