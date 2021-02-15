@@ -33,4 +33,4 @@
 * Change hostname
 * `nano /etc/netplan/00-installer-config.yaml`
 * `ens160:`
-* `  dhcp4: false`
+> * `  dhcp4: false`
