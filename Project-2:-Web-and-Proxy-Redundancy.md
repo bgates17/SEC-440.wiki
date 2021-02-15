@@ -64,6 +64,7 @@
 * `global_defs {`
 > * `smtp_Server localhost`
 > * `smtp_connect_timeout 30`
+* `}`
 * `vrrp_instance ha1 {` (ha2 for ha2)
 > * `state MASTER`
 > * `interface eth0`
@@ -78,6 +79,9 @@
 >> * `10.0.6.10`
 > * `}`
 * `}`
+* Now that the file is configured we can start the service
+* `sudo service keepalived start`
+* `sudo service keepalived status`
 
 ## Sources:
 * https://upcloud.com/community/tutorials/haproxy-load-balancer-ubuntu/
