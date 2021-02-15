@@ -57,6 +57,28 @@
 > * `server web01 10.0.5.100:80 check`
 > * `server web02 10.0.5.101:80 check`
 
+### Setting up KeepAliveD
+* Might have to update and install required packages, but I already had them all
+* sudo apt-get install keepalived
+* Configure with `nano /etc/keepalived/keepalived.conf`
+* `global_defs {`
+> * `smtp_Server localhost`
+> * `smtp_connect_timeout 30`
+* `vrrp_instance ha1 {` (ha2 for ha2)
+> * `state MASTER`
+> * `interface eth0`
+> * `virtual_router_id 101`
+> * `priority 101` (100 for ha2)
+> * `advert_int 1`
+> * `authentication {`
+>> * `auth_type PASS`
+>> * `auth_pass 1111`
+> * `}`
+> * `virtual_ipaddress {`
+>> * `10.0.6.10`
+> * `}`
+* `}`
 
 ## Sources:
 * https://upcloud.com/community/tutorials/haproxy-load-balancer-ubuntu/
+* https://tecadmin.net/setup-ip-failover-on-ubuntu-with-keepalived/
