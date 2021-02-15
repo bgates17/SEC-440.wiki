@@ -1,4 +1,29 @@
-# Project 2: Web and Proxy Redundancy
-## Web01:
+# Setup:
+## Web01
 
-## Web02:
+## Web02
+
+### Initial Configuration
+* Make sure web02 is on LAN
+* Make a named sudo user
+* `nmtui`
+* `Hostname = web02`
+* `IP = 10.0.5.101/24`
+* `Gateway = 10.0.5.1`
+* `DNS = 10.0.5.1, 10.0.5.2, 10.0.5.3`
+* `systemctl restart network`
+
+### Enable SSH and HTTP
+* `sudo yum -y install openssh-server openssh-clients`
+* `yum install httpd`
+* `systemctl start httpd`
+* `systemctl enable httpd`
+* `systemctl start sshd`
+* `systemctl enable sshd`
+* `firewall-cmd --add-port=80/tcp --permanent`
+* `firewall-cmd --add-port=22/tcp --permanent`
+* `firewall-cmd --reload`
+* `nano /etc/ssh/sshd_config`
+* Change PermitRootLogin to no
+* `nano /var/www/html/index.html`
+* Write a message for the web page
