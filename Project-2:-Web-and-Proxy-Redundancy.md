@@ -31,11 +31,11 @@
 * Set to OPT network before starting up the machines.
 * Make a named sudo user
 * Change hostname
-* Edit the network file: `nano /etc/netplan/00-installer-config.yaml`
+* Edit the network file: `sudo nano /etc/netplan/00-installer-config.yaml`
 * `ens160:`
 > * `dhcp4: false`
-> * `addresses: [10.0.6.11]`
-> * `gateway4: 10.0.6.10`
+> * `addresses: [10.0.6.100/24]` (10.0.6.101/24 for ha2)
+> * `gateway4: 10.0.6.1`
 > * `nameservers:`
->> * `addresses: [10.0.6.10]`
-* Now just do a `netplan apply`
+>> * `addresses: [10.0.6.1, 10.0.6.2, 10.0.6.3]`
+* Now just do a `sudo netplan apply`
