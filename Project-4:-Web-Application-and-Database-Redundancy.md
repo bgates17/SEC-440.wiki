@@ -21,6 +21,8 @@ exit
 ```
 sudo yum install php-gd
 sudo service httpd restart
+```
+```
 cd ~
 wget http://wordpress.org/latest.tar.gz
 tar xzvf latest.tar.gz
