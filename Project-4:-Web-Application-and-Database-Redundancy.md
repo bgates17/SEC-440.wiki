@@ -10,6 +10,28 @@ sudo yum install php php-mysql
 sudo systemctl restart httpd.service
 ```
 ### Configuring Wordpress
+```
+mysql -u root -p
+CREATE DATABASE benweb;
+CREATE USER ben@localhost IDENTIFIED BY 'password';
+GRANT ALL PRIVILEGES ON benweb.* TO ben@localhost IDENTIFIED BY 'password';
+FLUSH PRIVILEGES;
+exit
+```
+```
+sudo yum install php-gd
+sudo service httpd restart
+cd ~
+wget http://wordpress.org/latest.tar.gz
+tar xzvf latest.tar.gz
+sudo rsync -avP ~/wordpress/ /var/www/html/
+mkdir /var/www/html/wp-content/uploads
+sudo chown -R apache:apache /var/www/html/*
+cd /var/www/html
+cp wp-config-sample.php wp-config.php
+nano wp-config.php
+```
+* Replaced wordpress, username, and password with my configurations
 
 # Resources:
 * [Install LAMP](https://www.digitalocean.com/community/tutorials/how-to-install-linux-apache-mysql-php-lamp-stack-on-centos-7)
