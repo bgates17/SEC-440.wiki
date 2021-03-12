@@ -24,8 +24,8 @@ sudo service httpd restart
 ```
 ```
 cd ~
-wget http://wordpress.org/latest.tar.gz
-tar xzvf latest.tar.gz
+wget https://wordpress.org/wordpress-5.1.1.tar.gz
+tar -xzf wordpress-5.1.1.tar.gz
 sudo rsync -avP ~/wordpress/ /var/www/html/
 mkdir /var/www/html/wp-content/uploads
 sudo chown -R apache:apache /var/www/html/*
