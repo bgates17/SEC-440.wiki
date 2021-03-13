@@ -38,7 +38,23 @@ nano wp-config.php
 sudo yum update
 ```
 * Remove index.html file
-* Browse to 10.0.5.100 and 10.0.5.101 to set up the Wordpress page.
+* Browse to 10.0.5.100 and 10.0.5.101 to set up the WordPress page.
+
+## u1, u2, and u3
+### Network Configuration and Basics
+```
+sudo adduser ben
+sudo usermod -aG sudo ben
+hostnamectl set-hostname (u1-u3)
+nano /etc/netplan/00-installer-config.yaml
+```
+* IPs will be 10.0.5.(150-152)
+* Gateway is 10.0.5.1
+* DNS is 10.0.5.1, 10.0.5.2, 10.0.5.3
+* DHCP is false
+```
+netplan apply
+```
 
 # Resources:
 * [Install LAMP](https://www.digitalocean.com/community/tutorials/how-to-install-linux-apache-mysql-php-lamp-stack-on-centos-7)
