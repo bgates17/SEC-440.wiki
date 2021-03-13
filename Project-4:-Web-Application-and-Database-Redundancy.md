@@ -57,7 +57,8 @@ sudo apt-get update
 sudo apt install mariadb-server
 sudo mysql_secure_installation
 ```
-* Change the bind-address to 10.0.5.100 in (/etc/mysql/mariadb.conf.d/50-server.cnf)
+* Change the bind-address to 10.0.5.150 in (/etc/mysql/mariadb.conf.d/50-server.cnf)
+* I had this previously set to the IP of web01 and web02 which was wrong. I thought it was binding it to the remote web server, but it's binding the IP of the database. This took me about 4 hours to figure out...
 ```
 sudo systemctl restart MySQL
 sudo ufw allow MySQL
