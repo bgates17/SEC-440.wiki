@@ -29,8 +29,6 @@ nano wp-config.php
 ```
 sudo yum update
 ```
-* Remove index.html file
-* Browse to 10.0.5.100 and 10.0.5.101 to set up the WordPress page.
 
 ## u1, u2, and u3
 ### Network Configuration and Basics
@@ -66,6 +64,13 @@ GRANT ALL PRIVILEGES ON benweb.* TO 'ben'@'10.0.5.100';
 FLUSH PRIVILEGES;
 exit
 ```
+* Testing user login
+```
+mysql -u ben -p
+status;
+exit
+```
+
 
 # Resources:
 * [Install LAMP](https://www.digitalocean.com/community/tutorials/how-to-install-linux-apache-mysql-php-lamp-stack-on-centos-7)
