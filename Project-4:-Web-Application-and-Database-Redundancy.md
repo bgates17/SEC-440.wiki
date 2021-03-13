@@ -11,14 +11,6 @@ sudo systemctl restart httpd.service
 ```
 ### Configuring Wordpress
 ```
-mysql -u root -p
-CREATE DATABASE benweb;
-CREATE USER ben@localhost IDENTIFIED BY 'password';
-GRANT ALL PRIVILEGES ON benweb.* TO ben@localhost IDENTIFIED BY 'password';
-FLUSH PRIVILEGES;
-exit
-```
-```
 sudo yum install php-gd
 sudo service httpd restart
 ```
@@ -61,7 +53,18 @@ sudo apt-get update
 sudo apt install mariadb-server
 sudo mysql_secure_installation
 ```
-
+* Change the bind-address to 10.0.5.100 in (/etc/mysql/mariadb.conf.d/50-server.cnf)
+```
+sudo systemctl restart MySQL
+sudo ufw allow MySQL
+sudo MySQL -u root -p
+CREATE DATABASE benweb;
+CREATE USER 'ben'@'localhost' IDENTIFIED BY 'password';
+GRANT ALL PRIVILEGES ON benweb.* TO 'ben'@'localhost';
+CREATE USER 'ben'@'10.0.5.100' IDENTIFIED BY 'password';
+GRANT ALL PRIVILEGES ON benweb.* TO 'ben'@'10.0.5.100';
+FLUSH PRIVILEGES;
+exit
 
 # Resources:
 * [Install LAMP](https://www.digitalocean.com/community/tutorials/how-to-install-linux-apache-mysql-php-lamp-stack-on-centos-7)
