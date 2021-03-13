@@ -34,6 +34,9 @@ cp wp-config-sample.php wp-config.php
 nano wp-config.php
 ```
 * Replaced wordpress, username, and password with my configurations
+```
+sudo yum update
+```
 
 # Resources:
 * [Install LAMP](https://www.digitalocean.com/community/tutorials/how-to-install-linux-apache-mysql-php-lamp-stack-on-centos-7)
