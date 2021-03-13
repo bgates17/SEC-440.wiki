@@ -29,6 +29,12 @@ nano wp-config.php
 ```
 sudo yum update
 ```
+```
+cd /var/www/html/
+sudo cp wp-config-sample.php wp-config.php
+sudo nano wp-config.php
+```
+* Change the DB_NAME(benweb), DB_USER(ben), DB_PASSWORD(password), and DB_HOST(10.0.5.150)
 
 ## u1, u2, and u3
 ### Network Configuration and Basics
