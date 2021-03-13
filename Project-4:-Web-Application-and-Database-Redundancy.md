@@ -46,15 +46,22 @@ sudo yum update
 sudo adduser ben
 sudo usermod -aG sudo ben
 hostnamectl set-hostname (u1-u3)
-nano /etc/netplan/00-installer-config.yaml
+sudo nano /etc/netplan/00-installer-config.yaml
 ```
 * IPs will be 10.0.5.(150-152)
 * Gateway is 10.0.5.1
 * DNS is 10.0.5.1, 10.0.5.2, 10.0.5.3
 * DHCP is false
 ```
-netplan apply
+sudo netplan apply
 ```
+### Wordpress Backend
+```
+sudo apt-get update
+sudo apt install mariadb-server
+sudo mysql_secure_installation
+```
+
 
 # Resources:
 * [Install LAMP](https://www.digitalocean.com/community/tutorials/how-to-install-linux-apache-mysql-php-lamp-stack-on-centos-7)
