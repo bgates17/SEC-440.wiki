@@ -65,6 +65,7 @@ CREATE USER 'ben'@'10.0.5.100' IDENTIFIED BY 'password';
 GRANT ALL PRIVILEGES ON benweb.* TO 'ben'@'10.0.5.100';
 FLUSH PRIVILEGES;
 exit
+```
 
 # Resources:
 * [Install LAMP](https://www.digitalocean.com/community/tutorials/how-to-install-linux-apache-mysql-php-lamp-stack-on-centos-7)
