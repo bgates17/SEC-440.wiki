@@ -86,6 +86,7 @@ sudo apt-get install keepalived
 sudo systemctl enable keepalived
 sudo systemctl restart keepalived
 ```
+* The virtual IP is 10.0.5.155/24
 
 # Resources:
 * [Install LAMP](https://www.digitalocean.com/community/tutorials/how-to-install-linux-apache-mysql-php-lamp-stack-on-centos-7)
