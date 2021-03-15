@@ -57,6 +57,9 @@
 > * `server web01 10.0.5.100:80 check`
 > * `server web02 10.0.5.101:80 check`
 
+* `sudo systemctl start haproxy`
+* `sudo systemctl enable haproxy`
+
 ### Setting up KeepAliveD
 * Might have to update and install required packages, but I already had them all
 * sudo apt-get install keepalived
