@@ -77,7 +77,15 @@ mysql -u ben -p
 status;
 exit
 ```
-
+### Setting up KeepAliveD
+```
+sudo apt-get install keepalived
+```
+* Configure [keepalived.conf](https://github.com/bgates17/SEC-440/blob/master/keepalived.conf) in /etc/keepalived
+```
+sudo systemctl enable keepalived
+sudo systemctl restart keepalived
+```
 
 # Resources:
 * [Install LAMP](https://www.digitalocean.com/community/tutorials/how-to-install-linux-apache-mysql-php-lamp-stack-on-centos-7)
