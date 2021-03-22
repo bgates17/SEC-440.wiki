@@ -90,6 +90,7 @@ sudo systemctl restart keepalived
 
 # Issues:
 * Check WordPress version with `grep wp_version wp-includes/version.php`
+* Install PHP version 7.2 on web01/02
 
 # Resources:
 * [Install LAMP](https://www.digitalocean.com/community/tutorials/how-to-install-linux-apache-mysql-php-lamp-stack-on-centos-7)
