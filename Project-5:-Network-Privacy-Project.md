@@ -4,3 +4,4 @@
 * Windows 10
 * xUbuntu
 * CentOS 7
+* VyOS
