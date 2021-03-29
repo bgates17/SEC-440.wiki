@@ -6,7 +6,7 @@
 * Make sure the public IP is auto-assigned
 * Create a security group that allows UDP 51900 with the source IP being "my IP"
 * Test connectivity with an SSH from host computer `ssh -i Desktop/sec440-keys/sec-440.pem ubuntu@ec2-34-239-207-85.compute-1.amazonaws.com`
-(Note: IP and ec2 number may change when the instance is restarted.)
+* (Note: IP and ec2 number may change when the instance is restarted.)
 ## Installing WireGuard on AWS and xUbuntu-LAN
 ```
 sudo apt-get update
