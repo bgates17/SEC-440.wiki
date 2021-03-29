@@ -52,3 +52,7 @@ wq-quick up wg0
 ### Add rules to security group
 * Allow RDP port 3389 to the source of the security group
 * Allow ICMP IPv4 to the source of security group
+
+## Test Tunnel
+* Trying pinging 10.0.101.1 from 10.0.101.2 and vice versa
+* From xUbuntu-LAN use remmina to RDP into Windows Server Private IP
