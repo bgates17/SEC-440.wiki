@@ -39,7 +39,7 @@ wg showconf wg0 | tee /etc/wireguard/wg0.conf
 wg-quick down wg0
 wq-quick up wg0
 ```
-* Also edit wg0.conf as shown here (may need to do a down and up again)
+* Also edit wg0.conf as shown [here](https://github.com/bgates17/SEC-440/tree/master) (may need to do a down and up again)
 ### On AWS
 * sysctl -w net.ipv4.ip_forward=1
 * sysctl -p
