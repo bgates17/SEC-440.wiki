@@ -17,6 +17,7 @@
 ## Configuring Machines:
 ### Vyos Firewall
 * Network Adapter 1 = WAN, Network Adapter 2 = LAN
+Interfaces
 ```
 configure
 del interfaces ethernet eth0 address dhcp
