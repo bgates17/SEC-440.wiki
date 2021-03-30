@@ -14,10 +14,10 @@
 * https://www.digitalocean.com/community/tutorials/how-to-use-traefik-as-a-reverse-proxy-for-docker-containers-on-ubuntu-20-04
 * https://doc.traefik.io/traefik/
 
-## Configuring Machines:
-### Vyos Firewall
+# Configuring Machines:
+## Vyos Firewall
 * Network Adapter 1 = WAN, Network Adapter 2 = LAN
-Interfaces
+### Interfaces
 ```
 configure
 del interfaces ethernet eth0 address dhcp
@@ -28,4 +28,17 @@ set interfaces ethernet eth1 description 'LAN'
 set protocols static route 0.0.0.0/0 next-hop 10.0.17.2
 commit
 save
+```
+### DNS Forwarding
+```
+set service dns forwarding system
+set service dns forwarding listen-address 10.0.5.1
+set service dns forwarding allow-from 10.0.5.0/24
+```
+### NAT from LAN to WAN
+```
+set nat source rule 10 outbound-interface eth0
+set nat source rule 10 source address 10.0.5.0/24
+set nat source rule 10 translation address masquerade
+set nat source rule 10 description "LAN to WAN"
 ```
