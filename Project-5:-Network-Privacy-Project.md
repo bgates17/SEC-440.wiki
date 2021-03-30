@@ -42,3 +42,10 @@ set nat source rule 10 source address 10.0.5.0/24
 set nat source rule 10 translation address masquerade
 set nat source rule 10 description "LAN to WAN"
 ```
+## xUbuntu1
+* Network Adapter 1 = WAN
+```
+IP = 10.0.17.105/24
+Gateway/DNS = 10.0.17.2
+Hostname = xUbuntuJB-WAN
+```
