@@ -64,9 +64,10 @@ Gateway/DNS = 10.0.5.1
 Hostname = srv19-jb
 ```
 ### Active Directory Config
-* Install active directory domain services in the manage tab
+* Install active directory domain services in the manage tab and add DNS manager
 * Deploy the new domain by adding a new forest called "benjosh.local" and give it a password
 * Use defaults for the rest of the configuration
 * Now right click on the active directory and click on users and computers
 * Add a user to the users folder named "BenJosh" and add them to the administrators group and domain admins
 * In computers add any other machine on the network to access through the domain
+* In DNS Manager create A and PTR records for all computers
