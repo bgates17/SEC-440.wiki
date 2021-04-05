@@ -98,3 +98,9 @@ network:
 ```
 sudo netplan apply
 ```
+### Firewall
+```
+ufw allow openssh
+ufw enable
+ufw status
+```
