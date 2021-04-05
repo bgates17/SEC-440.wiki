@@ -5,10 +5,13 @@
 * xUbuntu 
 * CentOS 7
 * VyOS
+* Server 2019 GUI
 
 ### Assigned IP's:
 * Vyos WAN = 10.0.17.53/24
 * Vyos LAN = 10.0.5.1/24
+* xUbuntu1 = 10.0.17.105/24
+* Srv19    = 10.0.5.10/24
 
 ### Resources:
 * https://www.digitalocean.com/community/tutorials/how-to-use-traefik-as-a-reverse-proxy-for-docker-containers-on-ubuntu-20-04
@@ -42,6 +45,7 @@ set nat source rule 10 source address 10.0.5.0/24
 set nat source rule 10 translation address masquerade
 set nat source rule 10 description "LAN to WAN"
 ```
+
 ## xUbuntu1
 * Network Adapter 1 = WAN
 ```
@@ -49,3 +53,15 @@ IP = 10.0.17.105/24
 Gateway/DNS = 10.0.17.2
 Hostname = sudo hostnamectl set-hostname xUbuntuJB-WAN
 ```
+
+## Server 2019 GUI
+### Initial Config
+* Network Adapter 1 = LAN
+* We could have done an MGMT network for this, but since our focus wasn't on active directory we kept the network simple
+```
+IP = 10.0.5.10/24
+Gateway/DNS = 10.0.5.1
+Hostname = srv19-jb
+```
+### Active Directory Config
+* Install active directory domain services in the manage tab
