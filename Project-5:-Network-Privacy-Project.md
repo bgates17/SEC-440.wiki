@@ -69,9 +69,10 @@ Hostname = srv19-jb
 * Deploy the new domain by adding a new forest called "benjosh.local" and give it a password
 * Use defaults for the rest of the configuration
 * Now right click on the active directory and click on users and computers
-* Add a user to the users folder named "BenJosh" and add them to the administrators group and domain admins
+* Add a user to the users folder named "BenJosh-adm" and add them to the administrators group and domain admins
 * In computers add any other machine on the network to access through the domain
 * In DNS Manager create A and PTR records for all computers
+* For Traefik add A records for (db-admin.benjosh.local, blog.benjosh.local, and monitor.benjosh.local)
 
 ## Ubuntu 20.04 for Traefik
 ### Initial Config
@@ -120,5 +121,17 @@ sudo systemctl status docker
 ```
 ### Docker Compose Install
 ```
-
+sudo curl -L "https://github.com/docker/compose/releases/download/1.27.4/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
+sudo chmod +x /usr/local/bin/docker-compose
+docker-compose --version
+```
+### Traefik Install and Configuration
+```
+sudo apt-get install apache2-utils
+htpasswd -nb admin admin
+```
+* Save the output for later
+```
+Output:
+admin:$apr1$VYQQP9WO$J1aOwsX81k83jcTIPz51J/
 ```
