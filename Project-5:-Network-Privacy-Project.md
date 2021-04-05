@@ -162,4 +162,9 @@ docker run -d \
 ```
 nano docker-compose.yml
 ```
-* Configure the file as shown here
+* Configure the file as shown [here](https://github.com/bgates17/SEC-440/blob/master/docker-compose.yml)
+```
+export WORDPRESS_DB_PASSWORD=admin
+export MYSQL_ROOT_PASSWORD=admin
+docker-compose up -d
+```
