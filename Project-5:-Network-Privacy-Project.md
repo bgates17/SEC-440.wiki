@@ -91,7 +91,7 @@ network:
         - 10.0.5.100/24
       gateway4: 10.0.5.1
       nameservers:
-          addresses: [10.0.5.1, 10.0.5.10]
+          addresses: [10.0.5.10]
           search: [benjosh.local]
   version: 2
 ```
