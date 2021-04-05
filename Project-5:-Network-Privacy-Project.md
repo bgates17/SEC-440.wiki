@@ -138,4 +138,28 @@ admin:$apr1$VYQQP9WO$J1aOwsX81k83jcTIPz51J/
 ```
 nano traefik.toml
 ```
+* Configure the file as shown [here](https://github.com/bgates17/SEC-440/blob/master/traefik.toml)
+```
+docker network create web
+touch acme.json
+chmod 600 acme.json
+```
+```
+docker run -d \
+  -v /var/run/docker.sock:/var/run/docker.sock \
+  -v $PWD/traefik.toml:/traefik.toml \
+  -v $PWD/acme.json:/acme.json \
+  -p 80:80 \
+  -p 443:443 \
+  -l traefik.frontend.rule=Host:monitor.benjosh.local \
+  -l traefik.port=8080 \
+  --network web \
+  --name traefik \
+  traefik:1.7-alpine
+
+```
+### Creating Containers with Traefik
+```
+nano docker-compose.yml
+```
 * Configure the file as shown here
