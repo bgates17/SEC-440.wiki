@@ -68,5 +68,5 @@ Hostname = srv19-jb
 * Deploy the new domain by adding a new forest called "benjosh.local" and give it a password
 * Use defaults for the rest of the configuration
 * Now right click on the active directory and click on users and computers
-* Add a user to the users folder named "BenJosh" and add them to the administrators group
+* Add a user to the users folder named "BenJosh" and add them to the administrators group and domain admins
 * In computers add any other machine on the network to access through the domain
