@@ -80,6 +80,9 @@ Hostname = srv19-jb
 adduser benjosh
 usermod -aG sudo benjosh
 hostnamectl set-hostname "ubuntu-jb"
+```
+### Interface Config
+```
 sudo nano /etc/netplan/00-installer-config.yaml
 ```
 ```
