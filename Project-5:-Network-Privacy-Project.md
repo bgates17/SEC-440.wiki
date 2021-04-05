@@ -135,3 +135,7 @@ htpasswd -nb admin admin
 Output:
 admin:$apr1$VYQQP9WO$J1aOwsX81k83jcTIPz51J/
 ```
+```
+nano traefik.toml
+```
+* Configure the file as shown here
