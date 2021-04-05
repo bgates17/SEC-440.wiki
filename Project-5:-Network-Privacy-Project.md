@@ -95,3 +95,6 @@ network:
           search: [benjosh.local]
   version: 2
 ```
+```
+sudo netplan apply
+```
