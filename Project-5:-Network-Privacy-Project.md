@@ -7,11 +7,12 @@
 * VyOS
 * Server 2019 GUI
 
-### Assigned IP's:
+### Assigned IP's and Hostnames:
 * Vyos WAN = 10.0.17.53/24
 * Vyos LAN = 10.0.5.1/24
-* xUbuntu1 = 10.0.17.105/24
-* Srv19    = 10.0.5.10/24
+* xUbuntuJB-WAN = 10.0.17.105/24
+* srv19-jb = 10.0.5.10/24
+* ubuntu-jb = 10.0.5.100/24
 
 ### Resources:
 * https://www.digitalocean.com/community/tutorials/how-to-use-traefik-as-a-reverse-proxy-for-docker-containers-on-ubuntu-20-04
@@ -71,3 +72,26 @@ Hostname = srv19-jb
 * Add a user to the users folder named "BenJosh" and add them to the administrators group and domain admins
 * In computers add any other machine on the network to access through the domain
 * In DNS Manager create A and PTR records for all computers
+
+## Ubuntu 20.04 for Traefik
+### Initial Config
+* Log in as champuser
+```
+adduser benjosh
+usermod -aG sudo benjosh
+hostnamectl set-hostname "ubuntu-jb"
+sudo nano /etc/netplan/00-installer-config.yaml
+```
+```
+network:
+  ethernets:
+    ens160:
+      dhcp4: false
+      addresses:
+        - 10.0.5.100/24
+      gateway4: 10.0.5.1
+      nameservers:
+          addresses: [10.0.5.1, 10.0.5.10]
+          search: [benjosh.local]
+  version: 2
+```
