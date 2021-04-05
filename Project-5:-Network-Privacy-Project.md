@@ -13,6 +13,7 @@
 * xUbuntuJB-WAN = 10.0.17.105/24
 * srv19-jb = 10.0.5.10/24
 * ubuntu-jb = 10.0.5.100/24
+* centos7-jb = 10.0.5.50/24
 
 ### Resources:
 * https://www.digitalocean.com/community/tutorials/how-to-use-traefik-as-a-reverse-proxy-for-docker-containers-on-ubuntu-20-04
