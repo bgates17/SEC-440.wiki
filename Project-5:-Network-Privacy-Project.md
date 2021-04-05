@@ -18,6 +18,7 @@
 ### Resources:
 * https://www.digitalocean.com/community/tutorials/how-to-use-traefik-as-a-reverse-proxy-for-docker-containers-on-ubuntu-20-04
 * https://doc.traefik.io/traefik/
+* https://www.digitalocean.com/community/tutorials/how-to-use-traefik-1-7-21-as-a-reverse-proxy-for-docker-containers-on-centos-7-2
 
 # Configuring Machines:
 ## Vyos Firewall
