@@ -16,7 +16,6 @@
 * centos7-jb = 10.0.5.50/24
 
 ### Resources:
-* https://www.digitalocean.com/community/tutorials/how-to-use-traefik-as-a-reverse-proxy-for-docker-containers-on-ubuntu-20-04
 * https://doc.traefik.io/traefik/
 * https://www.digitalocean.com/community/tutorials/how-to-use-traefik-1-7-21-as-a-reverse-proxy-for-docker-containers-on-centos-7-2
 
@@ -76,99 +75,69 @@ Hostname = srv19-jb
 * In DNS Manager create A and PTR records for all computers
 * For Traefik add A records for (db-admin.benjosh.local, blog.benjosh.local, and monitor.benjosh.local)
 
-## Ubuntu 20.04 for Traefik
-### Initial Config
-* Log in as champuser
+## Centos7 for Traefik
+* Use nmtui to configure network
 ```
-adduser benjosh
-usermod -aG sudo benjosh
-hostnamectl set-hostname "ubuntu-jb"
+IP = 10.0.5.50
+Gateway = 10.0.5.1
+DNS = 10.0.5.10
+Domain = benjosh.local
 ```
-### Interface Config
+* Create a named user called "benjosh" and give admin privileges
+### Installing Docker
 ```
-sudo nano /etc/netplan/00-installer-config.yaml
-```
-```
-network:
-  ethernets:
-    ens160:
-      dhcp4: false
-      addresses:
-        - 10.0.5.100/24
-      gateway4: 10.0.5.1
-      nameservers:
-          addresses: [10.0.5.10]
-          search: [benjosh.local]
-  version: 2
-```
-```
-sudo netplan apply
-```
-### Firewall
-```
-ufw allow openssh
-ufw enable
-ufw status
-```
-### Docker Install
-```
-sudo apt update
-sudo apt install apt-transport-https ca-certificates curl software-properties-common
-curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
-sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu focal stable"
-sudo apt update
-apt-cache policy docker-ce
-sudo apt install docker-ce
+sudo yum check-update
+curl -fsSL https://get.docker.com/ | sh
+sudo systemctl start docker
 sudo systemctl status docker
+sudo systemctl enable docker
+sudo usermod -aG docker $(whoami)
+sudo usermod -aG docker benjosh
 ```
-### Docker Compose Install
+### Installing Docker-Compose
 ```
-sudo curl -L "https://github.com/docker/compose/releases/download/1.27.4/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
+sudo curl -L "https://github.com/docker/compose/releases/download/1.23.2/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
 sudo chmod +x /usr/local/bin/docker-compose
 docker-compose --version
 ```
-### Traefik Install and Configuration
+### Installing and Config for Traefik
 ```
-sudo apt-get install apache2-utils
-htpasswd -nb admin admin
+sudo yum install -y httpd-tools
+htpasswd -nb admin password
 ```
 * Save the output for later
 ```
-Output:
-admin:$apr1$VYQQP9WO$J1aOwsX81k83jcTIPz51J/
+admin:$apr1$pCa/Rcdr$9cwLOVr0fzR/3T1mdweG4.
 ```
 ```
-nano traefik.toml
+vi traefik.toml
 ```
-* Configure the file as shown [here](https://github.com/bgates17/SEC-440/blob/master/traefik.toml)
+* File config is [here](https://github.com/bgates17/SEC-440/blob/master/traefik.toml)
 ```
 docker network create web
 touch acme.json
 chmod 600 acme.json
-```
-```
 docker run -d \
   -v /var/run/docker.sock:/var/run/docker.sock \
   -v $PWD/traefik.toml:/traefik.toml \
   -v $PWD/acme.json:/acme.json \
   -p 80:80 \
   -p 443:443 \
-  -l traefik.frontend.rule=Host:monitor.benjosh.local \
+  -l traefik.frontend.rule=Host:monitor.your_domain \
   -l traefik.port=8080 \
   --network web \
   --name traefik \
-  traefik:1.7-alpine
-
+  traefik:1.7.21-alpine
 ```
-### Creating Containers with Traefik
+* Test by browsing to "https://monitor.benjosh.local"
+### Creating Containers for Traefik
 ```
-nano docker-compose.yml
+vi docker-compose.yml
 ```
-* Configure the file as shown [here](https://github.com/bgates17/SEC-440/blob/master/docker-compose.yml)
+* Config for file is [here](https://github.com/bgates17/SEC-440/blob/master/docker-compose.yml)
 ```
-export WORDPRESS_DB_PASSWORD=admin
-export MYSQL_ROOT_PASSWORD=admin
+export WORDPRESS_DB_PASSWORD=password
+export MYSQL_ROOT_PASSWORD=password
 docker-compose up -d
 ```
-## Centos7 for Traefik
-* Use nmtui to configure network
+* Test connectivity with "https://db-admin.benjosh.local" and "https://monitor.benjosh.local"
