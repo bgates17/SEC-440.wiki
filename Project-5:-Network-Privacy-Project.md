@@ -170,3 +170,5 @@ export WORDPRESS_DB_PASSWORD=admin
 export MYSQL_ROOT_PASSWORD=admin
 docker-compose up -d
 ```
+## Centos7 for Traefik
+* Use nmtui to configure network
