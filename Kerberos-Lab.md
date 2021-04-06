@@ -14,6 +14,7 @@ DNS = 10.0.5.2, 8.8.8.8
 * Add a new forest called ben.local
 * Create a password and then default the rest
 * Add computers to the domain config
+* Add users for domain admin and regular user
 ### Configure DNS
 * In DNS manager create reverse zones for the network and add any computers configured into the forward lookup zone
 ### Configure DHCP
