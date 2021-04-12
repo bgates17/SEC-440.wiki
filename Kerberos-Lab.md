@@ -6,6 +6,7 @@ Hostname = ad01-ben
 IP = 10.0.5.5
 Gateway = 10.0.5.2
 DNS = 10.0.5.2, 8.8.8.8
+DNS = will be local after setting up
 ```
 ### Installing tools
 * Manage -> Add roles a features -> ADDS, DHCP, DNS roles -> Install
