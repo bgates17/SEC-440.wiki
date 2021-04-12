@@ -20,3 +20,6 @@ DNS = will be local after setting up
 * In DNS manager create reverse zones for the network and add any computers configured into the forward lookup zone
 ### Configure DHCP
 * Add a scope for the LAN network
+* Range should be 10.0.5.150 - 10.0.5.200
+* Gateway should be 10.0.5.2
+* Domain should be ben.local
