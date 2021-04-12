@@ -1,5 +1,5 @@
 # Prerequisites:
-## AD/DS DNS on AD01
+## AD/DS DNS and DHCP on AD01
 ### Network/Hostname
 ```
 Hostname = ad01-ben
