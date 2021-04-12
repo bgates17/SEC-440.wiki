@@ -1,4 +1,4 @@
-# Hostnames and IP's
+# Hostnames and IP's:
 ```
 WAN:
 xubuntu-wan = 10.0.17.33
@@ -8,6 +8,7 @@ LAN:
 vyos = 10.0.5.2
 ad01-ben = 10.0.5.5
 wks1-ben = 10.0.5.150
+web01 = 10.0.5.100
 ```
 # Prerequisites:
 ## AD/DS DNS and DHCP on AD01
