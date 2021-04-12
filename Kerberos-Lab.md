@@ -8,7 +8,9 @@ LAN:
 vyos = 10.0.5.2
 ad01-ben = 10.0.5.5
 wks1-ben = 10.0.5.150
+fs1-ben = 10.0.5.7
 web01 = 10.0.5.100
+xubuntu-lan = 10.0.5.6
 ```
 # Prerequisites:
 ## AD/DS DNS and DHCP on AD01
