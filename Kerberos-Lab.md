@@ -23,3 +23,10 @@ DNS = will be local after setting up
 * Range should be 10.0.5.150 - 10.0.5.200
 * Gateway should be 10.0.5.2
 * Domain should be ben.local
+
+## Wks1
+* Set the network adapter to LAN and launch the box
+* Password is the default Champlain password from last year, not this year
+* DHCP should complete the network configurations for us
+* Join the domain and change the hostname to wks1-ben
+* Make sure to add DNS and Domain records on ad01-ben
