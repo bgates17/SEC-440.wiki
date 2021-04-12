@@ -46,6 +46,7 @@ DNS = will be local after setting up
 * Make sure to add DNS and Domain records on ad01-ben
 
 ## fs1-ben
+### Network Config
 ```
 netsh interface ipv4 set address name="Ethernet0" static 10.0.5.7 255.255.255.0 10.0.5.2 store=persistent
 netsh interface ipv4 set address name="Ethernet0" source=static address="10.0.5.5"
@@ -58,3 +59,9 @@ netdom join fs1-ben /domain:ben.local /UserD:ben-adm /PasswordD:password
 ```
 * Reboot again and we should be domain joined
 * Add DNS and domain records on ad01-ben
+### Setting up the share
+```
+mkdir c:\kerberos-share
+echo "Message" > kerberos-share.txt
+NET SHARE kerberos-share=c:\kerberos-share "/GRANT:Everyone,FULL"
+```
