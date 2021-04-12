@@ -44,3 +44,17 @@ DNS = will be local after setting up
 * DHCP should complete the network configurations for us
 * Join the domain and change the hostname to wks1-ben
 * Make sure to add DNS and Domain records on ad01-ben
+
+## fs1-ben
+```
+netsh interface ipv4 set address name="Ethernet0" static 10.0.5.7 255.255.255.0 10.0.5.2 store=persistent
+netsh interface ipv4 set address name="Ethernet0" source=static address="10.0.5.5"
+netdom renamecomputer WIN-GKOQER02U1V /Newname "fs1-ben"
+netsh interface ipv4 show config
+```
+* Reboot the machine and then we can join the domain
+```
+netdom join fs1-ben /domain:ben.local /UserD:ben-adm /PasswordD:password
+```
+* Reboot again and we should be domain joined
+* Add DNS and domain records on ad01-ben
