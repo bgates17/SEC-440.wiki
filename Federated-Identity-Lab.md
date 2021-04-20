@@ -40,6 +40,5 @@ mkdir src
 cd src
 ```
 
-Notes:
-8c77b6ba25125e88263a9569c95439ef66c0b84d
-https://requests-oauthlib.readthedocs.io/en/latest/examples/real_world_example.html#real-example
+Fix:
+pip install requests requests_oauthlib
